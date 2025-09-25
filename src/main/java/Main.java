@@ -1,22 +1,41 @@
-class Book {
-    String title;
-    String author;
-    int yearPublished;
-    double price;
+// Base class
+class Vehicle {
+    String make;
+    String model;
+    int year;
 
     // Constructor
-    public Book(String title, String author, int yearPublished, double price) {
-        this.title = title;
-        this.author = author;
-        this.yearPublished = yearPublished;
-        this.price = price;
+    Vehicle(String make, String model, int year) {
+        this.make = make;
+        this.model = model;
+        this.year = year;
+    }
+}
+
+// Derived class
+class Car extends Vehicle {
+    int numberOfDoors;
+
+    // Constructor
+    Car(String make, String model, int year, int numberOfDoors) {
+        super(make, model, year);
+        this.numberOfDoors = numberOfDoors;
     }
 
-    // toString method to display book details
-    public String toString() {
-        return "Title: \"" + title + "\"\n" +
-                "Author: \"" + author + "\"\n" +
-                "Year Published: " + yearPublished + "\n" +
-                "Price: $" + price;
+    // Method to display details
+    void displayDetails() {
+        System.out.println("Car Details:");
+        System.out.println("Make: " + make);
+        System.out.println("Model: " + model);
+        System.out.println("Year: " + year);
+        System.out.println("Number of Doors: " + numberOfDoors);
+    }
+}
+
+// Main class to test everything
+public class Main {
+    public static void main(String[] args) {
+        Car myCar = new Car("Toyota", "Camry", 2022, 4);
+        myCar.displayDetails();
     }
 }
